@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="ranking-container">
+
+    <h1>Ranking de MCs</h1>
+
+    <form action="/adicionar_mc" method="POST">
+
+        <input
+            type="text"
+            name="nome"
+            placeholder="Nome do MC"
+            required
+        >
+
+        <input
+            type="text"
+            name="cidade"
+            placeholder="Cidade"
+            required
+        >
+
+        <button type="submit">
+            Adicionar MC
+        </button>
+
+    </form>
+
+    <div class="lista-mcs">
+
+        {% for mc in mcs %}
+
+        <div class="mc-card">
+
+            <h2>{{ mc['nome'] }}</h2>
+
+            <p>
+                Cidade: {{ mc['cidade'] }}
+            </p>
+
+            <span>
+                Pontos: {{ mc['pontos'] }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
